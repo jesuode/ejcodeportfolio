@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectral Service - Case Study</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            /* Colors */
+            --primary: #4C81FB;
+            --primary-dark: #4C81FB;
+            --primary-light: #4cc9f0;
+            --accent: #4C81FB;
+            --text-dark: #1d1d1d;
+            --text-medium: #333333;
+            --text-light: #666666;
+            --background-light: #f9f9f9;
+            --background-alt: #f8f9fa;
+            --white: #ffffff;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-xxl: 4rem;
+            
+            /* Border radius */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 15px rgba(0,0,0,0.1);
+            --shadow-lg: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* ===== Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            color: var(--text-medium);
+            line-height: 1.6;
+            background-color: var(--background-light);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        
+        ul {
+            list-style-position: inside;
+            padding-left: var(--space-sm);
+        }
+        
+        li {
+            margin-bottom: var(--space-xs);
+        }
+        
+        /* ===== Typography ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+            color: var(--text-dark);
+        }
+        
+        h1 {
+            font-size: 3rem;
+        }
+        
+        h2 {
+            font-size: 2.25rem;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+        }
+        
+        p {
+            margin-bottom: var(--space-md);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            color: var(--primary-dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: var(--space-sm) auto 0;
+            border-radius: 2px;
+        }
+        
+        /* ===== Header Styles ===== */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            transition: font-size 0.3s ease;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: var(--space-lg);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* ===== Hero Section ===== */
+        .hero {
+            padding: var(--space-xxl) 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,224L48,213.3C96,203,192,181,288,160C384,139,480,117,576,122.7C672,128,768,160,864,170.7C960,181,1056,171,1152,165.3C1248,160,1344,160,1392,160L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+        
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            position: relative;
+        }
+        
+        /* ===== Section Common Styles ===== */
+        section {
+            padding: var(--space-xxl) 0;
+        }
+        
+        .section-alt {
+            background-color: var(--background-alt);
+        }
+        
+        /* ===== Project Overview ===== */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        .overview-item {
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .overview-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .overview-item h3 {
+            color: var(--primary);
+            margin-bottom: var(--space-xs);
+        }
+        
+        /* ===== Process Section ===== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        .step {
+            background: var(--white);
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-bottom: var(--space-md);
+            font-weight: 700;
+        }
+        
+        /* ===== Gallery ===== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        .gallery-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+        
+        /* ===== Final Design ===== */
+        .final-design {
+            text-align: center;
+        }
+        
+        .design-showcase {
+            margin-top: var(--space-xl);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 12px 24px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-center {
+            justify-content: center;
+            margin: var(--space-xl) auto 0;
+        }
+        
+        /* ===== Footer ===== */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: var(--space-xxl) 0 var(--space-lg);
+            text-align: center;
+        }
+        
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-nav a {
+            color: #ddd;
+        }
+        
+        .footer-nav a:hover {
+            color: var(--white);
+        }
+        
+        /* ===== Responsive Design ===== */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            /* Logo size reduction */
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.75rem;
+            }
+            
+            h3 {
+                font-size: 1.5rem;
+            }
+            
+            /* Burger menu styles */
+            .burger {
+                display: block;
+                z-index: 101;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                padding-top: 100px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column; 
+                align-items: center;
+                gap: var(--space-xl);
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 100;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            /* Logo size reduction */
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .process-steps, 
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item:last-child {
+                grid-column: 1;
+            }
+            
+            .footer-nav {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            :root {
+                --space-xl: 2rem;
+                --space-xxl: 3rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            section {
+                padding: var(--space-xl) 0;
+            }
+            
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Logo size reduction */
+            .logo {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* ===== Animation Utilities ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <a href="#" class="logo">Spectral</a>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="#overview" class="nav-link">Overview</a>
+                    <a href="#process" class="nav-link">Process</a>
+                    <a href="#research" class="nav-link">Research</a>
+                    <a href="#design" class="nav-link">Design</a>
+                </div>
+                
+                <div class="burger" id="burger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Spectral Service Case Study</h1>
+            <p class="fade-in">A modern service platform designed to connect users with reliable, on-demand solutions quickly and seamlessly.</p>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section id="overview" class="overview">
+        <div class="container">
+            <h2 class="section-title fade-in">Project Overview</h2>
+            <p class="fade-in">Spectral Service is an innovative platform that revolutionizes how users find and access on-demand services. This case study covers the complete UI/UX design process from initial research to final implementation.</p>
+            
+            <div class="overview-grid">
+                <div class="overview-item fade-in">
+                    <h3>My Role</h3>
+                    <p>Lead UI/UX Designer</p>
+                </div>
+                <div class="overview-item fade-in">
+                    <h3>Timeline</h3>
+                    <p>3 months</p>
+                </div>
+                <div class="overview-item fade-in">
+                    <h3>Tools</h3>
+                    <p>Figma, Adobe XD, Miro, Photoshop</p>
+                </div>
+                <div class="overview-item fade-in">
+                    <h3>Deliverables</h3>
+                    <p>User Research, Wireframes, Prototype, UI Design</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem -->
+    <section class="section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">The Problem</h2>
+            <p class="fade-in">Users struggle to find reliable service providers quickly. Existing platforms often have complicated interfaces, hidden fees, and lack transparency in provider ratings and availability. This results in frustration, wasted time, and unsatisfactory service experiences for both customers and service providers.</p>
+            
+        </div>
+    </section>
+
+    <!-- The Solution -->
+    <section>
+        <div class="container">
+            <h2 class="section-title fade-in">The Solution</h2>
+            <p class="fade-in">Spectral Service provides a clean, intuitive interface that connects users with vetted service professionals in real-time. Key features include:</p>
+            <ul class="fade-in" style="max-width: 700px; margin: 20px 0px;">
+                <li>Transparent pricing with no hidden fees</li>
+                <li>Real-time availability tracking</li>
+                <li>Seamless booking and payment process</li>
+                <li>Clear messaging and communication</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Design Process -->
+    <section id="process" class="section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">Design Process</h2>
+            <div class="process-steps">
+                <div class="step fade-in">
+                    <span class="step-number">1</span>
+                    <h3>Research</h3>
+                    <p>Conducted user interviews, competitive analysis, and market research to understand user needs and pain points.</p>
+                </div>
+                <div class="step fade-in">
+                    <span class="step-number">2</span>
+                    <h3>Wireframing</h3>
+                    <p>Created low and high-fidelity wireframes to establish the product structure and user flow.</p>
+                </div>
+                <div class="step fade-in">
+                    <span class="step-number">3</span>
+                    <h3>Prototyping</h3>
+                    <p>Developed interactive prototypes to test and validate design concepts with real users.</p>
+                </div>
+                <div class="step fade-in">
+                    <span class="step-number">4</span>
+                    <h3>UI Design</h3>
+                    <p>Designed the visual interface with a focus on accessibility, consistency, and brand alignment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Research -->
+    <section id="research">
+        <div class="container">
+            <h2 class="section-title fade-in">User Research</h2>
+            <p class="fade-in">Through interviews and surveys with 50+ potential users, we identified three primary user personas:</p>
+            
+            <div class="gallery">
+                <div class="gallery-item fade-in">
+                    <img src="image/persona1.png" alt="User Persona 1">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="image/persona2.png" alt="User Persona 2">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="image/persona3.png" alt="User Persona 3">
+                </div>
+            </div>
+            
+            <p class="fade-in" style="margin-top: 30px;">Key insights from our research included the need for transparent pricing, verified providers, and a simple booking process that could be completed in under 2 minutes.</p>
+        </div>
+    </section>
+
+    <!-- Final Design -->
+    <section id="design" class="final-design section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">Final Design</h2>
+            <p class="fade-in">After multiple iterations and user testing sessions, we arrived at a clean, intuitive design that addresses user needs while maintaining visual appeal.</p>
+            
+            <div class="design-showcase fade-in">
+                <img src="image/finaldesign.png" alt="Final Design Mockup">
+            </div>
+            
+            <div class="gallery" style="margin-top: 40px;">
+                <div class="gallery-item fade-in">
+                    <img src="image/screen1.png" alt="Screen 1">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="image/screen2.png" alt="Screen 2">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="image/screen3.png" alt="Screen 3">
+                </div>
+            </div>
+            
+            <a href="https://www.figma.com/design/cHMjdus9K41xXxDl7Sfbj9/30-days-chanllenge?node-id=804-5321&t=NMM6L5cObb73FO85-1" class="btn btn-center fade-in">
+                View Interactive Prototype <i class="fas fa-external-link-alt"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section>
+        <div class="container">
+            <h2 class="section-title fade-in">Conclusion</h2>
+            <p class="fade-in">The Spectral Service platform successfully addresses the key pain points identified during research. The intuitive interface, transparent processes, and focus on quality service providers resulted in a 40% faster booking process and significantly higher user satisfaction during testing.</p>
+            <p class="fade-in">This project demonstrates how a user-centered design approach can transform a complex service ecosystem into a simple, enjoyable experience for all stakeholders.</p>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="index.html" class="btn btn-outline fade-in">
+                    <i class="fas fa-arrow-left"></i> Back to Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h3 class="fade-in">Let's Connect</h3>
+            <p class="fade-in">Have a project in mind? Feel free to reach out.</p>
+            
+            <div class="footer-nav fade-in">
+                <a href="https://dribbble.com/joel_02">Dribbble</a>
+                <a href="http://behance.net/ehigiatorjoel">Behance</a>
+                <a href="https://www.linkedin.com/in/ehigiator-jesuode-joel-45a5152b1/">LinkedIn</a>
+                <a href="index.html#contact">Get in touch</a>
+            </div>
+            
+            <p class="fade-in">Copyright @ 2025, Made by <span>EJCODE</span></p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple fade-in animation when elements come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElems = document.querySelectorAll('.fade-in');
+            
+            const fadeOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const fadeOnScroll = new IntersectionObserver(function(entries, fadeOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('visible');
+                    fadeOnScroll.unobserve(entry.target);
+                });
+            }, fadeOptions);
+            
+            fadeElems.forEach(elem => {
+                fadeOnScroll.observe(elem);
+            });
+            
+            // Burger menu functionality
+            const burger = document.getElementById('burger');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (burger && navMenu) {
+                burger.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    
+                    // Change icon
+                    const icon = burger.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+                
+                // Close menu when clicking on a link
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                        const icon = burger.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
